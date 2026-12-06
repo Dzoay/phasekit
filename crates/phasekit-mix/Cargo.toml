@@ -21,7 +21,7 @@ phasekit-core.workspace = true
 # num-dual, the AD oracle of the departure functions' jets (dependencies T3). The printed check tables and the oracle are
 # phasekit-verify's tests (tests/mixture.rs).
 [dev-dependencies]
-num-dual = { version = "0.15", default-features = false }
+num-dual = { version = "0.16", default-features = false }
 # The embedded fluids, the components of the tests' mixtures.
 phasekit-core = { workspace = true, features = ["fluids-all"] }
 
