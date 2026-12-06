@@ -53,15 +53,27 @@ macro_rules! absolute {
 
 absolute!(
     /// Absolute temperature, K (finite, > 0).
-    Temperature, T, Quantity::TEMPERATURE, positive, "K"
+    Temperature,
+    T,
+    Quantity::TEMPERATURE,
+    positive,
+    "K"
 );
 absolute!(
     /// Absolute pressure, Pa (finite, > 0).
-    Pressure, P, Quantity::PRESSURE, positive, "Pa"
+    Pressure,
+    P,
+    Quantity::PRESSURE,
+    positive,
+    "Pa"
 );
 absolute!(
     /// Vapour quality, molar basis, in [0, 1] (no −1 sentinel: single-phase states report `None`).
-    Quality, Q, Quantity::QUALITY, unit_interval, "[0, 1]"
+    Quality,
+    Q,
+    Quantity::QUALITY,
+    unit_interval,
+    "[0, 1]"
 );
 
 macro_rules! specific {
@@ -108,17 +120,29 @@ macro_rules! specific {
 
 specific!(
     /// Density, mol/m³ or kg/m³ (finite, > 0).
-    Density, D, Quantity::density, positive
+    Density,
+    D,
+    Quantity::density,
+    positive
 );
 specific!(
     /// Enthalpy, J/mol or J/kg (finite; its zero is the handle's reference state).
-    Enthalpy, H, Quantity::enthalpy, finite
+    Enthalpy,
+    H,
+    Quantity::enthalpy,
+    finite
 );
 specific!(
     /// Entropy, J/(mol K) or J/(kg K) (finite).
-    Entropy, S, Quantity::entropy, finite
+    Entropy,
+    S,
+    Quantity::entropy,
+    finite
 );
 specific!(
     /// Internal energy, J/mol or J/kg (finite).
-    InternalEnergy, U, Quantity::internal_energy, finite
+    InternalEnergy,
+    U,
+    Quantity::internal_energy,
+    finite
 );

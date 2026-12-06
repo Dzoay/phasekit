@@ -6,8 +6,10 @@
 #![allow(clippy::unwrap_used, reason = "test-crate helpers")]
 #![cfg(not(target_family = "wasm"))]
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command;
+
+mod library;
 
 /// The target triple this test runs on, as `cc` names it.
 fn target() -> String {
@@ -19,16 +21,11 @@ fn target() -> String {
     }
 }
 
-/// The directory of the library: the profile's `deps/` holds this test and the `cdylib`.
-fn library_dir() -> PathBuf {
-    std::env::current_exe().unwrap().parent().unwrap().to_path_buf()
-}
-
 #[test]
 #[allow(clippy::disallowed_methods, reason = "the test builds and runs a C program in a scratch directory")]
 fn c_smoke() {
     let crate_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let (lib, out) = (library_dir(), std::env::temp_dir().join(format!("phasekit-smoke-{}", std::process::id())));
+    let (lib, out) = (library::dir(), std::env::temp_dir().join(format!("phasekit-smoke-{}", std::process::id())));
     std::fs::create_dir_all(&out).unwrap();
     let compiler = cc::Build::new().target(&target()).host(&target()).opt_level(0).cargo_metadata(false).get_compiler();
     let mut command = compiler.to_command();

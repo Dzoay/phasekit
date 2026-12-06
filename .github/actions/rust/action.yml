@@ -5,7 +5,7 @@ description: Install a pinned Rust toolchain with rustup
 inputs:
   toolchain:
     description: Toolchain to install and make the default
-    default: "1.99.0"
+    default: "1.100.1"
   components:
     description: Comma-separated rustup components
     default: ""

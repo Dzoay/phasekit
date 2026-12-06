@@ -266,11 +266,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/rust # the stable toolchain, to build cargo-nextest
-      - uses: ./.github/actions/rust
-        with:
-          toolchain: "1.89.0" # the workspace rust-version (D17, user decision MS1): every test builds and runs on it
-          components: clippy # clippy_bans_fire runs clippy on the lint probe
+      - uses: ./.github/actions/rust # the stable toolchain, to build cargo-nextest: the default until the MSRV's step
       - name: Tool cache
         id: tools
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -279,8 +275,12 @@ jobs:
           key: tools-${{ runner.os }}-${{ runner.arch }}-msrv-nextest-${{ env.CARGO_NEXTEST_VERSION }}
       - name: Install cargo-nextest
         if: steps.tools.outputs.cache-hit != 'true'
-        run: cargo +1.99.0 install --locked --root ~/.tools "cargo-nextest@$CARGO_NEXTEST_VERSION"
+        run: cargo install --locked --root ~/.tools "cargo-nextest@$CARGO_NEXTEST_VERSION"
       - run: echo "$HOME/.tools/bin" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/rust
+        with:
+          toolchain: "1.89.0" # the workspace rust-version (D17, user decision MS1): every test builds and runs on it
+          components: clippy # clippy_bans_fire runs clippy on the lint probe
       - name: CoolProp checkout cache
         id: coolprop
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
