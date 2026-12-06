@@ -7,7 +7,7 @@ set -euo pipefail
 MIN_RUST_MAJOR=1
 MIN_RUST_MINOR=89
 TARGETS=(x86_64-unknown-linux-gnu wasm32-unknown-unknown wasm32-wasip2 x86_64-pc-windows-msvc)
-INSTALL_CMD="cargo install --locked --root ~/.local wasmtime-cli cargo-deny cargo-shear cargo-mutants cargo-nextest cbindgen@0.29.2 wasm-bindgen-cli@0.2.129"
+INSTALL_CMD="cargo install --locked --root ~/.local wasmtime-cli cargo-deny cargo-shear cargo-mutants cargo-nextest cbindgen@0.29.2 wasm-bindgen-cli@0.2.130"
 # Where `cargo install` may have put a binary that is not on PATH.
 BIN_DIRS=("$HOME/.local/bin" "${CARGO_HOME:-$HOME/.cargo}/bin")
 

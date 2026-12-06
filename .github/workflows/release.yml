@@ -16,7 +16,7 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   CARGO_ABOUT_VERSION: "0.9.2" # installed with `--features cli`
-  WASM_BINDGEN_VERSION: "0.2.129" # = the wasm-bindgen dependency of phasekit-wasm
+  WASM_BINDGEN_VERSION: "0.2.130" # = the wasm-bindgen dependency of phasekit-wasm
 
 defaults:
   run:

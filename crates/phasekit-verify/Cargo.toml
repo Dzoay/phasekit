@@ -41,7 +41,7 @@ phasekit-humidair.workspace = true
 phasekit-mix.workspace = true
 # The AD oracle for Jet4 and the power-term fast path (tests/terms.rs; PLAN.md M3.2): scalar duals only, so no
 # nalgebra (dependencies §2.4).
-num-dual = { version = "0.15", default-features = false }
+num-dual = { version = "0.16", default-features = false }
 phasekit-data.workspace = true
 
 # Wall-clock benches (VERIFICATION.md §12; PLAN.md M2.9): criterion builds for every OS but not for wasm (§2.5).
@@ -57,7 +57,7 @@ rayon = "1.12"
 # Instruction counts (benches/instructions.rs, `cargo xtask gates perf`; PLAN.md M9.6): gungraun runs Valgrind, so
 # Linux only (VERIFICATION.md §12); its runner binary, `gungraun-runner`, must be the same version.
 [target.'cfg(target_os = "linux")'.dev-dependencies]
-gungraun = "=0.20.0"
+gungraun = "=0.20.1"
 
 [[bench]]
 name = "lookup"

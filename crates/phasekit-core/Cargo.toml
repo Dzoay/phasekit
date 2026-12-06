@@ -39,11 +39,11 @@ fast = ["libm"]
 phasekit-data = { workspace = true, optional = true }
 libm = { version = "0.2.16", optional = true }
 rayon = { version = "1.12", optional = true }
-fearless_simd = { version = "1.1", optional = true, default-features = false, features = ["std"] }
+fearless_simd = { version = "1.3", optional = true, default-features = false, features = ["std"] }
 
 # T3 dev-only (docs/DEPENDENCIES.md; dependencies §2.12): invariants over any input (PLAN.md M1.14); never in a public API.
 [dev-dependencies]
-proptest = { version = "1.11", default-features = false, features = ["std"] }
+proptest = { version = "1.12", default-features = false, features = ["std"] }
 
 [lints]
 workspace = true

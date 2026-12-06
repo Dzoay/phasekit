@@ -24,9 +24,9 @@ env:
   CARGO_DENY_VERSION: "0.20.2"
   CARGO_SHEAR_VERSION: "1.14.0"
   REUSE_VERSION: "6.2.0"
-  GUNGRAUN_VERSION: "0.20.0" # = the gungraun dev-dependency of phasekit-verify (its runner must match)
+  GUNGRAUN_VERSION: "0.20.1" # = the gungraun dev-dependency of phasekit-verify (its runner must match)
   CBINDGEN_VERSION: "0.29.2" # `gates abi` regenerates phasekit-capi's header with it (PLAN.md M10.4)
-  WASM_BINDGEN_VERSION: "0.2.129" # = the wasm-bindgen dependency of phasekit-wasm (its test runner must match)
+  WASM_BINDGEN_VERSION: "0.2.130" # = the wasm-bindgen dependency of phasekit-wasm (its test runner must match)
   CARGO_ABOUT_VERSION: "0.9.2" # = release.yml's; the site's notices of the modules' crates (PLAN.md M21.1)
 
 defaults:
