@@ -6,6 +6,11 @@
 
 use super::*;
 
+/// Where cargo built the library (`default_library_exports_only_pk_symbols`); `tests/smoke.rs` shares it.
+#[cfg(target_os = "linux")]
+#[path = "../tests/library/mod.rs"]
+mod library;
+
 /// A string's pointer and length.
 fn s(text: &str) -> (*const c_char, usize) {
     (text.as_ptr().cast(), text.len())
@@ -302,11 +307,7 @@ fn pk_error_is_thread_local() {
 #[test]
 #[allow(clippy::disallowed_methods, reason = "the test looks for the library cargo built beside it")]
 fn default_library_exports_only_pk_symbols() {
-    let exe = std::env::current_exe().unwrap_or_default();
-    let dir = exe.parent().map(std::path::Path::to_path_buf).unwrap_or_default();
-    let library =
-        [dir.join("libphasekit_capi.so"), dir.join("../libphasekit_capi.so")].into_iter().find(|p| p.exists());
-    let library = library.unwrap_or_else(|| dir.join("libphasekit_capi.so"));
+    let library = library::dir().join(library::file_name());
     let nm = std::process::Command::new("nm").args(["-D", "--defined-only"]).arg(&library).output();
     let listing = nm.map(|out| String::from_utf8_lossy(&out.stdout).into_owned()).unwrap_or_default();
     let exported: Vec<&str> = listing.lines().filter_map(|l| l.split_whitespace().nth(2)).collect();
